@@ -302,3 +302,28 @@ Tots els fitxers de configuració i recursos es documenten a continuació, quan 
 
 - **Documentació tècnica d’OVOS (pipelines i plugins)**  
   https://openvoiceos.github.io/ovos-technical-manual/
+
+---
+
+# Instal·lació ràpida
+
+## Opció A: script (Raspberry Pi / Debian Bookworm, usuari `ovos`)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/IAIA-v2/innovacio-iaia/main/install.sh | \
+  LLM_API_URL="<URL_DEL_SERVIDOR_LLM>/v1" LLM_API_KEY="<API_KEY>" bash
+```
+
+Fa: paquets del sistema, entorn `~/.venvs/ovos`, OVOS amb les constraints alpha (sense `pip install` pelat), skill del temps amb `--no-deps`, comprovació que no baixa `ovos-workshop`/`ovos-bus-client`/`padacioso`, còpia de la configuració i dels parches d'aquest repo (amb còpia de seguretat a `~/iaia-backup-<data>`), veu Piper, model Whisper `base` i serveis `systemd --user`. Si el repo és privat, afegeix `GITHUB_TOKEN=<TOKEN>`.
+Després: espera 40-60 s i prova `ovos-say-to "quina hora és"`.
+
+## Opció B: Docker
+
+```bash
+git clone https://github.com/IAIA-v2/innovacio-iaia && cd innovacio-iaia
+docker build -t iaia .
+docker run -it --rm --device /dev/snd --group-add audio \
+  -e LLM_API_URL="<URL_DEL_SERVIDOR_LLM>/v1" -e LLM_API_KEY="<API_KEY>" iaia
+```
+
+Nota: l'àudio dins el contenidor usa ALSA (`hw:0,0`); pot caldre ajustar-ho. Ni l'script ni el Dockerfile s'han provat encara en una màquina neta. Les claus mai s'han de pujar al repo.
