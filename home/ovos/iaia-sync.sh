@@ -20,6 +20,7 @@ FILES=(
   home/ovos/.venvs/ovos/lib/python3.11/site-packages/ovos_skill_weather/__init__.py
   home/ovos/.venvs/ovos/lib/python3.11/site-packages/ovos_stt_plugin_fasterwhisper/__init__.py
   home/ovos/.venvs/ovos/lib/python3.11/site-packages/ovos_tts_plugin_piper/piper.py
+  home/ovos/.venvs/ovos/lib/python3.11/site-packages/ovos_tts_plugin_matxa_multispeaker_cat/__init__.py
   home/ovos/iaia-bridge.py
   home/ovos/iaia-sync.sh
   home/ovos/.config/systemd/user/iaia-bridge.service
