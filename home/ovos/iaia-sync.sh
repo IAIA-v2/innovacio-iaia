@@ -29,7 +29,6 @@ DIRS=(
   home/ovos/.venvs/ovos/lib/python3.11/site-packages/ovos_skill_weather/locale/ca-es
   home/ovos/iaia-skill-recordatoris
   home/ovos/iaia-skill-familia
-  home/ovos/backups-so-20261201/confirm-wip
 )
 # NO se copian (repo PUBLICO): iaia-bridge.json (contrasena), recordatoris.json (datos
 # personales), iaia-mcp (tokens), CLAUDE.md, claves VAPID, *.bak y backups-*.
